@@ -1,0 +1,159 @@
+body {
+    margin:0;
+    font-family:"Poppins", sans-serif;
+    background:#0a0a0a;
+    color:#b74b4b;
+}
+
+/* ================== SKILLS SECTION ================== */
+.skills-section {
+    position: relative;
+    padding: 100px 40px;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Animated gradient overlay */
+.skills-section::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: linear-gradient(45deg, #25d366, #00f, #f0f, #25d366);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+/* Floating particles */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #b74b4b, transparent);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatParticle 20s linear infinite alternate;
+}
+
+.particle:nth-child(1) { left:10%; top:20%; animation-delay:0s; }
+.particle:nth-child(2) { left:30%; top:40%; animation-delay:2s; }
+.particle:nth-child(3) { left:50%; top:60%; animation-delay:4s; }
+.particle:nth-child(4) { left:70%; top:30%; animation-delay:6s; }
+.particle:nth-child(5) { left:20%; top:80%; animation-delay:1s; }
+.particle:nth-child(6) { left:80%; top:50%; animation-delay:3s; }
+.particle:nth-child(7) { left:60%; top:70%; animation-delay:5s; }
+
+@keyframes floatParticle {
+    0% { transform: translate(0,0) scale(1); opacity:0.5; }
+    50% { transform: translate(30px,-50px) scale(1.2); opacity:0.8; }
+    100% { transform: translate(0,0) scale(1); opacity:0.5; }
+}
+
+/* Header */
+.skills-header {
+    text-align:center;
+    margin-bottom:80px;
+    position: relative;
+    z-index: 2;
+}
+
+.skills-header h1 {
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.skills-header p {
+    font-size:16px;
+    color:#b74b4b;
+}
+
+/* Skills grid */
+.skills-grid {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:50px;
+    position: relative;
+    z-index:2;
+}
+
+/* Circular skill charts */
+.skill-circle {
+    text-align:center;
+    position: relative;
+}
+
+.circle {
+    width:140px;
+    height:140px;
+    background:#111;
+    border-radius:50%;
+    margin:auto;
+    position: relative;
+    box-shadow: 0 0 20px #b74b4b;
+}
+
+.mask, .fill {
+    width:140px;
+    height:140px;
+    position:absolute;
+    border-radius:50%;
+}
+
+.mask { clip: rect(0px,140px,140px,70px); }
+
+.fill {
+    clip: rect(0px,70px,140px,0px);
+    background:#b74b4b;
+    transform: rotate(0deg);
+    transform-origin: center;
+    animation: fillCircle 2s forwards;
+}
+
+.inside-circle {
+    position:absolute;
+    width:100%;
+    height:100%;
+    text-align:center;
+    line-height:140px;
+    color:#25d366;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* Animate fills with delays */
+.fill.html { animation-delay:0.2s; }
+.fill.css { animation-delay:0.4s; background:#264de4; }
+.fill.js { animation-delay:0.6s; background:#f0db4f; }
+.fill.react { animation-delay:0.8s; background:#61dafb; }
+.fill.db { animation-delay:1s; background:#f29111; }
+
+/* Skill titles */
+.skill-circle h2 {
+    margin-top:12px;
+    font-size:18px;
+}
+
+/* Animations */
+@keyframes fillCircle {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(1turn); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}

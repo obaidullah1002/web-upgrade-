@@ -1,0 +1,161 @@
+/* ================== GLOBAL ================== */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+}
+
+/* ================== EDUCATION SECTION ================== */
+.education-section {
+    position: relative;
+    padding: 100px 40px;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0a0a, #111, #0f0f0f); /* deep dark gradient */
+}
+
+/* Animated gradient overlay */
+.education-section::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: linear-gradient(45deg, #0f0f0f, #111, #b74b4b, #0f0f0f);
+    background-size: 400% 400%;
+    animation: gradientShift 25s ease infinite;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+/* ================== HEADER ================== */
+.edu-header {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 1s ease forwards;
+}
+
+.edu-header h1 {
+    font-size: 48px;
+    margin-bottom: 12px;
+    color: #b74b4b;
+    text-shadow: 0 0 15px #b74b4b; /* neon glow */
+}
+
+.edu-header p {
+    font-size: 16px;
+    color: #b74b4b;
+}
+
+/* ================== GRID ================== */
+.edu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ================== CARDS ================== */
+.edu-card {
+    background: rgba(255, 255, 255, 0.05); /* subtle glass effect */
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    border-radius: 20px;
+    padding: 30px 25px;
+    width: 300px;
+    box-shadow: 0 0 25px #b74b4b;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.edu-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 30px #b74b4b, 0 0 60px wheat;
+}
+
+.edu-card h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+    color:#b74b4b;
+    text-shadow: 0 0 10px #b74b4b;
+}
+
+.edu-card p {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* Card fade-in animations */
+.edu-card:nth-child(1) { animation: fadeUp 0.7s ease forwards 0.2s; }
+.edu-card:nth-child(2) { animation: fadeUp 0.7s ease forwards 0.5s; }
+.edu-card:nth-child(3) { animation: fadeUp 0.7s ease forwards 0.8s; }
+
+@keyframes fadeUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ================== FLOATING PARTICLES ================== */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #b74b4b, transparent);
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: floatParticle 20s linear infinite alternate;
+}
+
+.particle:nth-child(1) { left:10%; top:20%; animation-delay:0s; }
+.particle:nth-child(2) { left:30%; top:40%; animation-delay:2s; }
+.particle:nth-child(3) { left:50%; top:60%; animation-delay:4s; }
+.particle:nth-child(4) { left:70%; top:30%; animation-delay:6s; }
+.particle:nth-child(5) { left:20%; top:80%; animation-delay:1s; }
+.particle:nth-child(6) { left:80%; top:50%; animation-delay:3s; }
+.particle:nth-child(7) { left:60%; top:70%; animation-delay:5s; }
+
+@keyframes floatParticle {
+    0% { transform: translate(0,0) scale(1); opacity:0.5; }
+    50% { transform: translate(30px,-50px) scale(1.2); opacity:0.8; }
+    100% { transform: translate(0,0) scale(1); opacity:0.5; }
+}
+
+/* ================== GRADIENT ANIMATION ================== */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ================== RESPONSIVE ================== */
+@media screen and (max-width: 1000px) {
+    .edu-grid {
+        gap: 30px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .edu-card {
+        width: 90%;
+    }
+}
